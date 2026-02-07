@@ -1,0 +1,80 @@
+<!-- Doctor Detail Page -->
+<section class="container mx-auto px-4 py-12">
+    {{#if doctor}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Doctor Image and Contact -->
+        <div class="md:col-span-1">
+            {{#if doctor.image}}
+            <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6">
+                <img src="{{doctor.image}}" alt="{{doctor.name}}" class="w-full h-80 object-cover">
+            </div>
+            {{/if}}
+            
+            <div class="bg-blood-red text-white p-6 rounded-xl shadow-md">
+                <h3 class="text-lg font-bold mb-4">Book Consultation</h3>
+                <a href="https://wa.me/914420252025?text=Hello%20Iswarya%20Hospital%2C%20I%20would%20like%20to%20consult%20with%20{{doctor.name}}.%20Please%20share%20available%20appointment%20slots." target="_blank" rel="noopener noreferrer" class="block w-full bg-white text-blood-red px-4 py-2 rounded-lg font-medium text-center hover:bg-gray-100 transition-colors mb-3">
+                    WhatsApp Consultation
+                </a>
+                <a href="tel:04420252025" class="block w-full bg-white text-blood-red px-4 py-2 rounded-lg font-medium text-center hover:bg-gray-100 transition-colors">
+                    Call: 044 2025 2025
+                </a>
+            </div>
+        </div>
+
+        <!-- Doctor Information -->
+        <div class="md:col-span-2">
+            <h1 class="text-3xl font-bold text-blood-red mb-2">{{doctor.name}}</h1>
+            <p class="text-lg text-gray-600 mb-6">{{doctor.specialty}}</p>
+
+            {{#if doctor.experience}}
+            <div class="bg-light-blue-bg p-4 rounded-lg mb-6">
+                <h3 class="text-lg font-bold text-blood-red mb-2">Experience</h3>
+                <p class="text-gray-700">{{doctor.experience}}</p>
+            </div>
+            {{/if}}
+
+            {{#if doctor.qualifications}}
+            <div class="bg-light-blue-bg p-4 rounded-lg mb-6">
+                <h3 class="text-lg font-bold text-blood-red mb-2">Qualifications</h3>
+                <p class="text-gray-700">{{doctor.qualifications}}</p>
+            </div>
+            {{/if}}
+
+            {{#if doctor.bio}}
+            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h3 class="text-lg font-bold text-blood-red mb-3">About</h3>
+                <p class="text-gray-700 leading-relaxed">{{doctor.bio}}</p>
+            </div>
+            {{/if}}
+
+            {{#if doctor.expertise}}
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-bold text-blood-red mb-3">Areas of Expertise</h3>
+                <ul class="grid grid-cols-2 gap-3">
+                    {{#each doctor.expertise}}
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-check text-blood-red mr-2"></i>
+                        {{this}}
+                    </li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-12">
+        <a href="/doctors" class="inline-block bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition-colors">
+            ← Back to Doctors
+        </a>
+    </div>
+    {{else}}
+    <div class="text-center py-12">
+        <p class="text-lg text-gray-600">Doctor not found.</p>
+        <a href="/doctors" class="inline-block mt-4 bg-blood-red text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">
+            View All Doctors
+        </a>
+    </div>
+    {{/if}}
+</section>

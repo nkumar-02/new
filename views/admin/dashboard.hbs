@@ -1,0 +1,370 @@
+<div x-data="adminDashboard()" class="min-h-screen bg-gray-50" x-cloak>
+    <!-- Quick Navigation -->
+    <div class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex gap-2 flex-wrap overflow-x-auto">
+            <button @click="activeTab = 'dashboard'" :class="activeTab === 'dashboard' ? 'bg-red-800 text-white' : 'bg-gray-200 text-gray-700'" class="px-4 py-2 rounded font-semibold whitespace-nowrap transition">
+                📊 Dashboard
+            </button>
+            <button @click="activeTab = 'doctors'" :class="activeTab === 'doctors' ? 'bg-red-800 text-white' : 'bg-gray-200 text-gray-700'" class="px-4 py-2 rounded font-semibold whitespace-nowrap transition">
+                👨‍⚕️ Doctors
+            </button>
+            <button @click="activeTab = 'treatments'" :class="activeTab === 'treatments' ? 'bg-red-800 text-white' : 'bg-gray-200 text-gray-700'" class="px-4 py-2 rounded font-semibold whitespace-nowrap transition">
+                💊 Treatments
+            </button>
+            <button @click="activeTab = 'services'" :class="activeTab === 'services' ? 'bg-red-800 text-white' : 'bg-gray-200 text-gray-700'" class="px-4 py-2 rounded font-semibold whitespace-nowrap transition">
+                🏥 Services
+            </button>
+            <button @click="activeTab = 'blog'" :class="activeTab === 'blog' ? 'bg-red-800 text-white' : 'bg-gray-200 text-gray-700'" class="px-4 py-2 rounded font-semibold whitespace-nowrap transition">
+                📝 Blog
+            </button>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Dashboard Tab -->
+        <div x-show="activeTab === 'dashboard'" class="space-y-6">
+            <h2 class="text-3xl font-bold text-red-800 mb-6">Dashboard Statistics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-blue-500 text-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl font-bold" x-text="stats.doctors">0</div>
+                    <p class="mt-2 text-sm">Total Doctors</p>
+                </div>
+                <div class="bg-green-500 text-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl font-bold" x-text="stats.treatments">0</div>
+                    <p class="mt-2 text-sm">Treatments</p>
+                </div>
+                <div class="bg-purple-500 text-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl font-bold" x-text="stats.services">0</div>
+                    <p class="mt-2 text-sm">Services</p>
+                </div>
+                <div class="bg-orange-500 text-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl font-bold" x-text="stats.blog">0</div>
+                    <p class="mt-2 text-sm">Blog Posts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctors Tab -->
+        <div x-show="activeTab === 'doctors'" class="space-y-6">
+            <h2 class="text-3xl font-bold text-red-800 mb-6">Manage Doctors</h2>
+            
+            <!-- Add Doctor Form -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-2xl font-bold mb-4" x-text="editingId ? '✏️ Edit Doctor' : '➕ Add New Doctor'"></h3>
+                <form @submit.prevent="saveDoctorForm()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" x-model="doctorForm.name" placeholder="Doctor Name *" class="border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-700" required>
+                    <select x-model="doctorForm.specialty" class="border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-700" required>
+                        <option value="">Select Specialty *</option>
+                        <option>Cardiology</option>
+                        <option>Orthopedics</option>
+                        <option>Neurology</option>
+                        <option>Oncology</option>
+                        <option>Pediatrics</option>
+                    </select>
+                    <input type="number" x-model.number="doctorForm.experience" placeholder="Years of Experience" class="border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-700">
+                    <input type="text" x-model="doctorForm.image" placeholder="Image URL" class="border rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-700">
+                    <textarea x-model="doctorForm.bio" placeholder="Bio/Description" class="border rounded px-4 py-2 col-span-1 md:col-span-2 focus:outline-none focus:ring-2 focus:ring-red-700" rows="3"></textarea>
+                    <input type="text" x-model="doctorForm.qualifications" placeholder="Qualifications (comma-separated)" class="border rounded px-4 py-2 col-span-1 md:col-span-2 focus:outline-none focus:ring-2 focus:ring-red-700">
+                    <input type="text" x-model="doctorForm.expertise" placeholder="Expertise (comma-separated)" class="border rounded px-4 py-2 col-span-1 md:col-span-2 focus:outline-none focus:ring-2 focus:ring-red-700">
+                    <button type="submit" class="md:col-span-1 bg-red-700 text-white px-6 py-2 rounded font-semibold hover:bg-red-800">Save</button>
+                    <button type="button" @click="resetDoctorForm()" x-show="editingId" class="md:col-span-1 bg-gray-400 text-white px-6 py-2 rounded font-semibold">Cancel</button>
+                </form>
+            </div>
+
+            <!-- Doctors List -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-2xl font-bold mb-4">📋 All Doctors</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-100 border-b-2">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Name</th>
+                                <th class="px-4 py-3 text-left">Specialty</th>
+                                <th class="px-4 py-3 text-left">Experience</th>
+                                <th class="px-4 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody x-init="loadDoctors()">
+                            <template x-for="doctor in doctors" :key="doctor._id">
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="px-4 py-3 font-semibold" x-text="doctor.name"></td>
+                                    <td class="px-4 py-3" x-text="doctor.specialty"></td>
+                                    <td class="px-4 py-3" x-text="doctor.experience + ' yrs'"></td>
+                                    <td class="px-4 py-3 text-center space-x-2">
+                                        <button @click="editDoctor(doctor)" class="bg-blue-500 text-white px-3 py-1 rounded text-xs hover:bg-blue-600">Edit</button>
+                                        <button @click="deleteDoctor(doctor._id)" class="bg-red-500 text-white px-3 py-1 rounded text-xs hover:bg-red-600">Delete</button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Treatments Tab -->
+        <div x-show="activeTab === 'treatments'" class="space-y-6">
+            <h2 class="text-3xl font-bold text-red-800 mb-6">Treatments</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm" x-init="loadTreatments()">
+                        <thead class="bg-gray-100 border-b-2">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Name</th>
+                                <th class="px-4 py-3 text-left">Category</th>
+                                <th class="px-4 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="treatment in treatments" :key="treatment._id">
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="px-4 py-3" x-text="treatment.name"></td>
+                                    <td class="px-4 py-3" x-text="treatment.category"></td>
+                                    <td class="px-4 py-3 text-center">
+                                        <button @click="deleteTreatment(treatment._id)" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Delete</button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div x-show="activeTab === 'services'" class="space-y-6">
+            <h2 class="text-3xl font-bold text-red-800 mb-6">Services</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm" x-init="loadServices()">
+                        <thead class="bg-gray-100 border-b-2">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Name</th>
+                                <th class="px-4 py-3 text-left">Description</th>
+                                <th class="px-4 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="service in services" :key="service._id">
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="px-4 py-3" x-text="service.name"></td>
+                                    <td class="px-4 py-3 text-gray-600" x-text="service.description.substring(0, 40)"></td>
+                                    <td class="px-4 py-3 text-center">
+                                        <button @click="deleteService(service._id)" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Delete</button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Tab -->
+        <div x-show="activeTab === 'blog'" class="space-y-6">
+            <h2 class="text-3xl font-bold text-red-800 mb-6">Blog Posts</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm" x-init="loadBlog()">
+                        <thead class="bg-gray-100 border-b-2">
+                            <tr>
+                                <th class="px-4 py-3 text-left">Title</th>
+                                <th class="px-4 py-3 text-left">Author</th>
+                                <th class="px-4 py-3 text-left">Category</th>
+                                <th class="px-4 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template x-for="post in blog" :key="post._id">
+                                <tr class="border-b hover:bg-gray-50">
+                                    <td class="px-4 py-3 text-sm" x-text="post.title.substring(0, 30)"></td>
+                                    <td class="px-4 py-3" x-text="post.author"></td>
+                                    <td class="px-4 py-3" x-text="post.category"></td>
+                                    <td class="px-4 py-3 text-center">
+                                        <button @click="deleteBlog(post._id)" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Delete</button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function adminDashboard() {
+        return {
+            activeTab: 'dashboard',
+            editingId: null,
+            doctors: [],
+            treatments: [],
+            services: [],
+            blog: [],
+            stats: { doctors: 0, treatments: 0, services: 0, blog: 0 },
+            doctorForm: {
+                name: '',
+                specialty: '',
+                experience: 0,
+                image: '',
+                bio: '',
+                qualifications: '',
+                expertise: ''
+            },
+
+            async loadDoctors() {
+                try {
+                    const res = await fetch('/doctors/api/all');
+                    this.doctors = await res.json();
+                    this.stats.doctors = this.doctors.length;
+                } catch (e) {
+                    console.error('Load doctors error:', e);
+                }
+            },
+            
+            async loadTreatments() {
+                try {
+                    const res = await fetch('/treatments/api/all');
+                    this.treatments = await res.json();
+                    this.stats.treatments = this.treatments.length;
+                } catch (e) {
+                    console.error('Load treatments error:', e);
+                }
+            },
+            
+            async loadServices() {
+                try {
+                    const res = await fetch('/services/api/all');
+                    this.services = await res.json();
+                    this.stats.services = this.services.length;
+                } catch (e) {
+                    console.error('Load services error:', e);
+                }
+            },
+            
+            async loadBlog() {
+                try {
+                    const res = await fetch('/blog/api/all');
+                    this.blog = await res.json();
+                    this.stats.blog = this.blog.length;
+                } catch (e) {
+                    console.error('Load blog error:', e);
+                }
+            },
+
+            editDoctor(doctor) {
+                this.editingId = doctor._id;
+                this.doctorForm = {
+                    name: doctor.name,
+                    specialty: doctor.specialty,
+                    experience: doctor.experience,
+                    image: doctor.image,
+                    bio: doctor.bio,
+                    qualifications: doctor.qualifications.join(', '),
+                    expertise: doctor.expertise.join(', ')
+                };
+            },
+
+            resetDoctorForm() {
+                this.editingId = null;
+                this.doctorForm = {
+                    name: '',
+                    specialty: '',
+                    experience: 0,
+                    image: '',
+                    bio: '',
+                    qualifications: '',
+                    expertise: ''
+                };
+            },
+
+            async saveDoctorForm() {
+                const slug = this.doctorForm.name.toLowerCase().replace(/\s+/g, '-');
+                const payload = {
+                    ...this.doctorForm,
+                    slug,
+                    qualifications: this.doctorForm.qualifications.split(',').map(q => q.trim()),
+                    expertise: this.doctorForm.expertise.split(',').map(e => e.trim())
+                };
+
+                try {
+                    if (this.editingId) {
+                        await fetch(`/doctors/${slug}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        alert('✅ Doctor updated!');
+                    } else {
+                        await fetch('/doctors', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        alert('✅ Doctor added!');
+                    }
+                    this.loadDoctors();
+                    this.resetDoctorForm();
+                } catch (e) {
+                    alert('❌ Error: ' + e.message);
+                }
+            },
+
+            async deleteDoctor(id) {
+                if (!confirm('Delete this doctor?')) return;
+                try {
+                    const doctor = this.doctors.find(d => d._id === id);
+                    await fetch(`/doctors/${doctor.slug}`, { method: 'DELETE' });
+                    this.loadDoctors();
+                    alert('✅ Deleted!');
+                } catch (e) {
+                    alert('❌ Error: ' + e.message);
+                }
+            },
+
+            async deleteTreatment(id) {
+                if (!confirm('Delete?')) return;
+                try {
+                    const t = this.treatments.find(x => x._id === id);
+                    await fetch(`/treatments/${t.slug}`, { method: 'DELETE' });
+                    this.loadTreatments();
+                    alert('✅ Deleted!');
+                } catch (e) {
+                    alert('❌ Error: ' + e.message);
+                }
+            },
+
+            async deleteService(id) {
+                if (!confirm('Delete?')) return;
+                try {
+                    const s = this.services.find(x => x._id === id);
+                    await fetch(`/services/${s.slug}`, { method: 'DELETE' });
+                    this.loadServices();
+                    alert('✅ Deleted!');
+                } catch (e) {
+                    alert('❌ Error: ' + e.message);
+                }
+            },
+
+            async deleteBlog(id) {
+                if (!confirm('Delete?')) return;
+                try {
+                    const b = this.blog.find(x => x._id === id);
+                    await fetch(`/blog/${b.slug}`, { method: 'DELETE' });
+                    this.loadBlog();
+                    alert('✅ Deleted!');
+                } catch (e) {
+                    alert('❌ Error: ' + e.message);
+                }
+            },
+
+            init() {
+                this.loadDoctors();
+                this.loadTreatments();
+                this.loadServices();
+                this.loadBlog();
+            }
+        };
+    }
+</script>

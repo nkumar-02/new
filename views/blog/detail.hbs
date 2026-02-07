@@ -1,0 +1,151 @@
+<!-- Blog Detail Page -->
+<section class="container mx-auto px-4 py-12">
+    {{#if post}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <article class="md:col-span-2">
+            {{#if post.image}}
+            <div class="mb-6 rounded-xl overflow-hidden shadow-md">
+                <img src="{{post.image}}" alt="{{post.title}}" class="w-full h-96 object-cover">
+            </div>
+            {{/if}}
+
+            <h1 class="text-3xl md:text-4xl font-bold text-blood-red mb-4">{{post.title}}</h1>
+
+            <!-- Post Meta -->
+            <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-6 pb-6 border-b border-gray-200">
+                {{#if post.author}}
+                <div>
+                    <span class="font-medium">By {{post.author}}</span>
+                </div>
+                {{/if}}
+                {{#if post.publishedAt}}
+                <div>
+                    <span>{{dateFormat post.publishedAt 'MMM DD, YYYY'}}</span>
+                </div>
+                {{/if}}
+                {{#if post.category}}
+                <div>
+                    <span class="inline-block bg-blood-red text-white text-xs px-3 py-1 rounded-full">{{post.category}}</span>
+                </div>
+                {{/if}}
+            </div>
+
+            <!-- Post Content -->
+            <div class="prose prose-lg max-w-none mb-8">
+                {{{post.content}}}
+            </div>
+
+            {{#if post.tags}}
+            <div class="border-t border-gray-200 pt-6">
+                <p class="text-sm font-medium text-gray-700 mb-3">Tags:</p>
+                <div class="flex flex-wrap gap-2">
+                    {{#each post.tags}}
+                    <span class="inline-block bg-gray-200 text-gray-700 text-xs px-3 py-1 rounded-full">{{this}}</span>
+                    {{/each}}
+                </div>
+            </div>
+            {{/if}}
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="md:col-span-1">
+            <!-- Share -->
+            <div class="bg-light-blue-bg p-6 rounded-lg mb-6">
+                <h3 class="text-lg font-bold text-blood-red mb-4">Share This Post</h3>
+                <div class="flex gap-3">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{baseUrl}}/blog/{{post.slug}}" class="inline-block bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-facebook-f text-sm"></i>
+                    </a>
+                    <a href="https://twitter.com/intent/tweet?url={{baseUrl}}/blog/{{post.slug}}&text={{post.title}}" class="inline-block bg-blue-400 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                        <i class="fab fa-twitter text-sm"></i>
+                    </a>
+                    <a href="https://wa.me/?text={{post.title}}%20{{baseUrl}}/blog/{{post.slug}}" class="inline-block bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
+                        <i class="fab fa-whatsapp text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Related Posts -->
+            {{#if relatedPosts}}
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-bold text-blood-red mb-4">Related Posts</h3>
+                <div class="space-y-4">
+                    {{#each relatedPosts}}
+                    <div class="pb-4 border-b border-gray-200 last:border-b-0">
+                        <h4 class="font-semibold text-blood-red text-sm line-clamp-2 mb-2">
+                            <a href="/blog/{{this.slug}}" class="hover:underline">{{this.title}}</a>
+                        </h4>
+                        {{#if this.publishedAt}}
+                        <p class="text-xs text-gray-500">{{dateFormat this.publishedAt 'MMM DD, YYYY'}}</p>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+            {{/if}}
+
+            <!-- CTA -->
+            <div class="bg-blood-red text-white p-6 rounded-lg mt-6">
+                <h3 class="text-lg font-bold mb-3">Need Medical Consultation?</h3>
+                <p class="text-sm mb-4">Contact our expert doctors for personalized advice.</p>
+                <a href="https://wa.me/914420252025" target="_blank" rel="noopener noreferrer" class="block w-full bg-white text-blood-red px-4 py-2 rounded-lg font-medium text-center hover:bg-gray-100 transition-colors">
+                    Contact Us
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-12">
+        <a href="/blog" class="inline-block bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition-colors">
+            ← Back to Blog
+        </a>
+    </div>
+    {{else}}
+    <div class="text-center py-12">
+        <p class="text-lg text-gray-600">Blog post not found.</p>
+        <a href="/blog" class="inline-block mt-4 bg-blood-red text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">
+            View All Blog Posts
+        </a>
+    </div>
+    {{/if}}
+</section>
+
+<style>
+    .prose {
+        color: #4b5563;
+    }
+    .prose h2 {
+        color: rgb(0 41 104);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .prose h3 {
+        color: rgb(0 41 104);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-top: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+    .prose p {
+        margin-bottom: 1rem;
+        line-height: 1.75;
+    }
+    .prose ul, .prose ol {
+        margin-bottom: 1rem;
+        margin-left: 1.5rem;
+    }
+    .prose li {
+        margin-bottom: 0.5rem;
+    }
+    .prose a {
+        color: rgb(0 41 104);
+        text-decoration: underline;
+    }
+    .prose a:hover {
+        opacity: 0.8;
+    }
+</style>

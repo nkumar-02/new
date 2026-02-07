@@ -1,0 +1,75 @@
+<!-- Treatment Detail Page -->
+<section class="container mx-auto px-4 py-12">
+    {{#if treatment}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Treatment Image and Overview -->
+        <div class="md:col-span-1">
+            {{#if treatment.image}}
+            <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6">
+                <img src="{{treatment.image}}" alt="{{treatment.name}}" class="w-full h-80 object-cover">
+            </div>
+            {{/if}}
+            
+            <div class="bg-blood-red text-white p-6 rounded-xl shadow-md">
+                <h3 class="text-lg font-bold mb-4">Ready to Start Treatment?</h3>
+                <a href="https://wa.me/914420252025?text=Hello%20Iswarya%20Hospital%2C%20I%20am%20interested%20in%20{{treatment.name}}.%20Please%20provide%20more%20information." target="_blank" rel="noopener noreferrer" class="block w-full bg-white text-blood-red px-4 py-2 rounded-lg font-medium text-center hover:bg-gray-100 transition-colors mb-3">
+                    Get Consultation
+                </a>
+                <a href="tel:04420252025" class="block w-full bg-white text-blood-red px-4 py-2 rounded-lg font-medium text-center hover:bg-gray-100 transition-colors">
+                    Call: 044 2025 2025
+                </a>
+            </div>
+        </div>
+
+        <!-- Treatment Information -->
+        <div class="md:col-span-2">
+            <h1 class="text-3xl font-bold text-blood-red mb-2">{{treatment.name}}</h1>
+            {{#if treatment.category}}
+            <p class="text-lg text-gray-600 mb-6">Category: {{treatment.category}}</p>
+            {{/if}}
+
+            {{#if treatment.overview}}
+            <div class="bg-light-blue-bg p-6 rounded-lg mb-6">
+                <h3 class="text-lg font-bold text-blood-red mb-3">Overview</h3>
+                <p class="text-gray-700 leading-relaxed">{{treatment.overview}}</p>
+            </div>
+            {{/if}}
+
+            {{#if treatment.description}}
+            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                <h3 class="text-lg font-bold text-blood-red mb-3">Description</h3>
+                <p class="text-gray-700 leading-relaxed">{{treatment.description}}</p>
+            </div>
+            {{/if}}
+
+            {{#if treatment.procedures}}
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-lg font-bold text-blood-red mb-3">Related Procedures</h3>
+                <ul class="space-y-2">
+                    {{#each treatment.procedures}}
+                    <li class="flex items-center text-gray-700">
+                        <i class="fas fa-arrow-right text-blood-red mr-3"></i>
+                        {{this}}
+                    </li>
+                    {{/each}}
+                </ul>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-12">
+        <a href="/treatments" class="inline-block bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition-colors">
+            ← Back to Treatments
+        </a>
+    </div>
+    {{else}}
+    <div class="text-center py-12">
+        <p class="text-lg text-gray-600">Treatment not found.</p>
+        <a href="/treatments" class="inline-block mt-4 bg-blood-red text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">
+            View All Treatments
+        </a>
+    </div>
+    {{/if}}
+</section>

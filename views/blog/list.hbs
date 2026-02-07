@@ -1,0 +1,62 @@
+<!-- Blog Page -->
+<section class="container mx-auto px-4 py-12">
+    <h1 class="text-3xl md:text-4xl font-bold text-blood-red text-center mb-4">Our Blog</h1>
+    <p class="text-center text-gray-700 mb-12">Stay informed with healthcare tips, treatments, and hospital news</p>
+
+    <!-- Blog Posts Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {{#each posts}}
+        <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300">
+            {{#if this.image}}
+            <div class="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
+                <img src="{{this.image}}" alt="{{this.title}}" class="h-full w-full object-cover hover:scale-105 transition-transform duration-300">
+            </div>
+            {{/if}}
+            <div class="p-6">
+                {{#if this.category}}
+                <span class="inline-block bg-blood-red text-white text-xs px-3 py-1 rounded-full mb-2">{{this.category}}</span>
+                {{/if}}
+                <h3 class="text-lg font-semibold text-blood-red mb-2 line-clamp-2">{{this.title}}</h3>
+                {{#if this.excerpt}}
+                <p class="text-sm text-gray-700 mb-4 line-clamp-3">{{this.excerpt}}</p>
+                {{/if}}
+                <div class="flex justify-between items-center">
+                    {{#if this.author}}
+                    <p class="text-xs text-gray-500">By {{this.author}}</p>
+                    {{/if}}
+                    <a href="/blog/{{this.slug}}" class="text-blood-red text-sm font-medium hover:underline">
+                        Read More →
+                    </a>
+                </div>
+            </div>
+        </article>
+        {{/each}}
+    </div>
+
+    {{#unless posts}}
+    <div class="text-center py-12">
+        <p class="text-gray-600">No blog posts found.</p>
+    </div>
+    {{/unless}}
+
+    <!-- Pagination -->
+    {{#if hasPrevPage}}
+    <div class="text-center mb-6">
+        <a href="/blog?page={{#math currentPage "-" 1}}" class="inline-block bg-blood-red text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors mr-2">
+            ← Previous Page
+        </a>
+    </div>
+    {{/if}}
+
+    {{#if hasNextPage}}
+    <div class="text-center">
+        <a href="/blog?page={{#math currentPage "+" 1}}" class="inline-block bg-blood-red text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+            Next Page →
+        </a>
+    </div>
+    {{/if}}
+
+    <div class="text-center text-gray-600 text-sm mt-6">
+        Page {{currentPage}} of {{totalPages}}
+    </div>
+</section>

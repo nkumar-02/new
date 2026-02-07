@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} | Iswarya Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'blood-red': 'rgb(0 41 104)',
+                        'light-blue-bg': '#E0F2F7',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #E0F2F7;
+        }
+        .slider-container::-webkit-scrollbar {
+            display: none;
+        }
+        .slider-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+        }
+        .slider-item {
+            scroll-snap-align: start;
+            flex-shrink: 0;
+        }
+        .dot.active {
+            background-color: #B20000;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+        <nav class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex-shrink-0">
+                <img src="https://iswarya.com/wp-content/uploads/2024/11/NEW-IH-LOGO-FF0000-1-1.png" alt="Hospital Logo" class="h-10">
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="md:hidden flex items-center justify-end space-x-3 bg-white p-3">
+                <a href="https://wa.me/04420252025" class="bg-green-50 hover:bg-green-100 p-3 rounded-full transition-all duration-200 flex items-center justify-center w-12 h-12">
+                    <i class="fab fa-whatsapp text-green-600 text-xl"></i>
+                </a>
+                <a href="tel:04420252025" class="bg-gray-50 hover:bg-gray-100 p-3 rounded-full transition-all duration-200 flex items-center justify-center w-12 h-12">
+                    <i class="fas fa-phone-alt text-blood-red text-xl"></i>
+                </a>
+                <a href="tel:04420252025" class="relative bg-blood-red/10 hover:bg-blood-red/20 p-3 rounded-full transition-all duration-200 flex items-center justify-center w-12 h-12">
+                    <i class="fas fa-ambulance text-blood-red text-xl"></i>
+                    <span class="absolute top-0 right-0 h-3 w-3 bg-blood-red rounded-full animate-pulse ring-2 ring-blood-red/30"></span>
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="/" class="text-gray-700 hover:text-blood-red transition-colors">Home</a>
+                <a href="/doctors" class="text-gray-700 hover:text-blood-red transition-colors">Doctors</a>
+                <a href="/treatments" class="text-gray-700 hover:text-blood-red transition-colors">Treatments</a>
+                <a href="/services" class="text-gray-700 hover:text-blood-red transition-colors">Services</a>
+                <a href="/blog" class="text-gray-700 hover:text-blood-red transition-colors">Blog</a>
+                <a href="/contact" class="text-gray-700 hover:text-blood-red transition-colors">Contact</a>
+                <button class="bg-blood-red text-white px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors shadow">Book Appointment</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bottom Fixed Navigation (Mobile Only) -->
+    <div class="fixed bottom-0 left-0 w-full bg-white shadow-lg md:hidden z-50">
+        <div class="flex justify-around py-2">
+            <a href="/doctors" class="flex flex-col items-center text-xs text-gray-700 hover:text-blood-red transition-colors">
+                <i class="fas fa-user-md text-xl mb-1"></i>
+                <span>Doctors</span>
+            </a>
+            <a href="/contact" class="flex flex-col items-center text-xs text-gray-700 hover:text-blood-red transition-colors">
+                <i class="fas fa-calendar-alt text-xl mb-1"></i>
+                <span>Book App.</span>
+            </a>
+            <a href="https://wa.me/914420252025" class="flex flex-col items-center text-xs text-gray-700 hover:text-blood-red transition-colors" target="_blank" rel="noopener noreferrer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                </svg>
+                <span>Chat on WhatsApp</span>
+            </a>
+            <a href="tel:+914420252025" class="flex flex-col items-center text-xs text-gray-700 hover:text-blood-red transition-colors">
+                <i class="fas fa-phone-alt text-xl mb-1"></i>
+                <span>Call</span>
+            </a>
+            
+            <!-- Menu Bar with Dropdown -->
+            <div class="relative" x-data="{ open: false }">
+                <button @click="open = !open" class="flex flex-col items-center text-xs text-gray-700 hover:text-blood-red transition-colors focus:outline-none">
+                    <i class="fas fa-bars text-xl mb-1"></i>
+                    <span>Menu</span>
+                </button>
+                
+                <!-- Dropdown Menu -->
+                <div x-show="open" @click.away="open = false" class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200">
+                    <a href="/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-blood-red">Home</a>
+                    <a href="/about" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-blood-red">About Us</a>
+                    <a href="/services" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-blood-red">Services</a>
+                    <a href="/blog" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-blood-red">Blog</a>
+                    <a href="/contact" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-blood-red">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="pt-16 pb-20 md:pb-0">
+        {{{body}}}
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-red-800 text-white py-12 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Logo & About -->
+            <div>
+                <img src="https://iswarya.com/wp-content/uploads/2024/04/footer.webp" alt="Iswarya Hospital Logo" class="h-12 mb-4">
+                <p class="text-xs leading-relaxed opacity-90">
+                    Iswarya Hospital is committed to delivering exceptional healthcare services, blending advanced medical practices with compassionate patient care.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-base font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-xs opacity-90">
+                    <li><a href="/treatments" class="hover:underline">Treatments</a></li>
+                    <li><a href="/services" class="hover:underline">Services</a></li>
+                    <li><a href="/doctors" class="hover:underline">Our Experts</a></li>
+                    <li><a href="/blog" class="hover:underline">Blog</a></li>
+                    <li><a href="/contact" class="hover:underline">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div>
+                <h4 class="text-base font-semibold mb-4">Join Us</h4>
+                <div class="flex space-x-4 text-xl">
+                    <a href="#" class="hover:text-gray-300"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-gray-300"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-gray-300"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gray-300"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Contact Us -->
+            <div>
+                <h4 class="text-base font-semibold mb-4">Contact Us</h4>
+                <div class="space-y-3 text-xs opacity-90">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-map-marker-alt mt-0.5"></i>
+                        <p>110, Rajiv Gandhi Salai, OMR, Kottivakkam, Chennai, Tamil Nadu 600 041</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-envelope"></i>
+                        <p>Email: <a href="mailto:cc@iswarya.com" class="hover:underline">cc@iswarya.com</a></p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-phone"></i>
+                        <p>Phone: <a href="tel:+914420252025" class="hover:underline">044 2025 2025</a></p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <i class="fab fa-whatsapp"></i>
+                        <p>WhatsApp: <a href="https://wa.me/914420252025" class="hover:underline">044 2025 2025</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs opacity-80 mt-10 border-t border-red-800 pt-6">
+            © 2025 Iswarya Hospital. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
